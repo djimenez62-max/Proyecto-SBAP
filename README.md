@@ -11,7 +11,7 @@
 
 **Video (máx. 1 min):** PENDIENTE: pegar aquí el enlace.
 
-> Nota sobre los reportes: la PC donde se hicieron los cambios no tenía instalado el soporte del chip Zynq-7000, así que los LUTs, registros y WNS del cambio 2 se obtuvieron sintetizando e implementando el mismo diseño para un Artix-7 equivalente (xc7a35tcpg236-2, mismo tejido lógico y grado de velocidad -2). Son valores aproximados a los del xc7z020. PENDIENTE: repetirlos con el chip real si se instala el soporte.
+> Nota sobre los reportes: los LUTs, registros y WNS vienen de la síntesis e implementación completas de Vivado 2026.1 para el chip real de la tarjeta (xc7z020clg400-2), con las restricciones de `ax7z020b.xdc`.
 
 ---
 
@@ -81,14 +81,14 @@ elsif row_data(to_integer(x1(9 downto 2)) mod COLS) = '1' then
 
 **¿Caben en el blanking vertical?** Sí. El blanking vertical dura 45 líneas x 800 ciclos = 36,000 ciclos. La generación (121 ciclos) usa menos del 1 % y el llenado aleatorio (19,200 ciclos) cerca del 53 %.
 
-**Utilización y temporización** (reportes de Vivado, implementación completa, reloj de píxel de 25 MHz; valores para Artix-7 xc7a35tcpg236-2, ver la nota al inicio):
+**Utilización y temporización** (reportes de Vivado, implementación completa, reloj de píxel de 25 MHz; para el xc7z020clg400-2):
 
 | Versión | LUTs | Registros | WNS (ns) |
 | --- | --- | --- | --- |
-| 80x60 (base) | 4,878 | 5,374 | +8.976 |
-| 160x120 | 16,897 | 20,067 | +18.706 |
+| 80x60 (base) | 4,879 | 5,374 | +18.278 |
+| 160x120 | 16,975 | 20,096 | +19.165 |
 
-Los registros crecen porque el tablero se guarda en flip-flops, uno por celda: pasa de 80 x 60 = 4,800 a 160 x 120 = 19,200 (cuatro veces más), y eso explica casi todo el aumento de 5,374 a 20,067. El resto son los registros de fila (`prev_row`, `first_row`, `rand_row` y la salida de lectura), que ahora son del doble de ancho. Los LUTs crecen unas 3.5 veces por los multiplexores que seleccionan y escriben la fila del tablero y por la lógica de vecinas de `next_row` en filas más anchas. En un xc7z020 (53,200 LUTs y 106,400 registros) el diseño base usa cerca de 9 % de los LUTs y 5 % de los registros, y el de 160x120 cerca de 32 % y 19 %. El WNS es positivo en ambas versiones, es decir, se cumple la temporización a 25 MHz. No sabemos explicar por qué el WNS es mayor en la versión grande; depende de la colocación y del camino más largo de cada corrida, y no indica un empeoramiento. La versión base de esta comparación ya incluye el glider del cambio 1.
+Los registros crecen porque el tablero se guarda en flip-flops, uno por celda: pasa de 80 x 60 = 4,800 a 160 x 120 = 19,200 (cuatro veces más), y eso explica casi todo el aumento de 5,374 a 20,096. El resto son los registros de fila (`prev_row`, `first_row`, `rand_row` y la salida de lectura), que ahora son del doble de ancho. Los LUTs crecen unas 3.5 veces por los multiplexores que seleccionan y escriben la fila del tablero y por la lógica de vecinas de `next_row` en filas más anchas. En un xc7z020 (53,200 LUTs y 106,400 registros) el diseño base usa cerca de 9 % de los LUTs y 5 % de los registros, y el de 160x120 cerca de 32 % y 19 %. El WNS es positivo y casi igual en las dos versiones (+18.278 y +19.165 ns), con mucho margen frente al período de 40 ns del reloj de píxel: agrandar el tablero no empeoró la temporización. La pequeña diferencia entre corridas depende de la colocación. La versión base de esta comparación ya incluye el glider del cambio 1.
 
 **Cómo se comprobó.** PENDIENTE: describir lo visto en el monitor (celdas de 4x4, cuatro veces más) y el segundo del video.
 
@@ -154,7 +154,7 @@ if n = 3 or (n = 6 and cur(c) = '0') or (n = 2 and cur(c) = '1') then
 
 ## Cierre
 
-El problema más difícil fue que la PC de trabajo tenía Vivado sin soporte para el chip Zynq-7000 de la tarjeta, así que no se podía abrir el proyecto ni generar el bitstream ahí. Se resolvió haciendo los cambios directamente en los archivos VHDL, comprobando que sintetizan e implementan para un Artix-7 equivalente y obteniendo los reportes con ese chip. PENDIENTE: indicar en qué equipo se generó `game_of_life_top.bit`.
+El problema más difícil fue que la PC de trabajo tenía Vivado sin soporte para el chip Zynq-7000 de la tarjeta, así que al principio no se podía abrir el proyecto ni generar el bitstream. Se resolvió instalando ese soporte con el instalador de AMD (Add Design Tools or Devices); mientras tanto se hicieron los cambios directamente en los archivos VHDL. Con el chip instalado se sintetizó e implementó el diseño sin errores y se generó `game_of_life_top.bit` para el xc7z020clg400-2.
 
 ## Cómo reproducirlo
 
