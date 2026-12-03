@@ -55,6 +55,10 @@ architecture Behavioral of life_core is
     constant ACORN : points_t := (
         (1,0),(3,1),(0,2),(1,2),(4,2),(5,2),(6,2));
 
+    -- Glider (planeador) extra: 5 celdas, avanza en diagonal
+    constant GLIDER : points_t := (
+        (1,0),(2,1),(0,2),(1,2),(2,2));
+
     function place(g : grid_t; p : points_t; x0, y0 : natural) return grid_t is
         variable r : grid_t := g;
     begin
@@ -69,6 +73,7 @@ architecture Behavioral of life_core is
     begin
         g := place(g, GOSPER_GUN, 2, 2);
         g := place(g, ACORN, COLS*2/3, ROWS*2/3);
+        g := place(g, GLIDER, 10, 30);
         return g;
     end function;
 
