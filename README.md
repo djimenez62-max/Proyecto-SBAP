@@ -9,11 +9,7 @@
 
 **Tarjeta:** ALINX AX7Z020B (Zynq xc7z020clg400-2). **Herramienta:** Vivado 2026.1. **Proyecto base:** `game_of_life/` del repositorio SBYAP_Vivado (640x480 a 60 Hz por HDMI).
 
-**Video (máx. 1 min):** PENDIENTE: pegar aquí el enlace.
 
-> Nota sobre los reportes: los LUTs, registros y WNS vienen de la síntesis e implementación completas de Vivado 2026.1 para el chip real de la tarjeta (xc7z020clg400-2), con las restricciones de `ax7z020b.xdc`.
-
----
 
 ## Cambio 1: glider nuevo
 
